@@ -3108,37 +3108,37 @@
         /* === PERSONALIZACIÓN DE INVITADOS Y PASES POR URL === */
         const INVITADOS = {
             "familia-paola": { nombre: "Familia Paola", pases: 3 },
-            "familia-elena": { nombre: "Familia Elena", pases: 2 },
-            "familia-sergio": { nombre: "Familia Sergio", pases: 3 },
+            "familia-soto-herrera": { nombre: "Familia Soto Herrera", pases: 2 },
+            "familia-iriarte-rodriguez": { nombre: "Familia Iriarte Rodriguez", pases: 3 },
             "familia-bony": { nombre: "Familia Bony", pases: 2 },
-            "familia-fernando": { nombre: "Familia Fernando", pases: 3 },
+            "familia-elenes-soto": { nombre: "Familia Elenes Soto", pases: 3 },
             "familia-zamora-martinez": { nombre: "Familia Zamora Martinez", pases: 4 },
             "familia-abuelo-marcelo": { nombre: "Familia Abuelo Marcelo", pases: 2 },
             "familia-ivan": { nombre: "Familia Ivan", pases: 2 },
-            "familia-jumber": { nombre: "Familia Jumber", pases: 2 },
+            "arreola-collins": { nombre: "Arreola Collins", pases: 2 },
             "familia-abuela-gloria": { nombre: "Familia Abuela Gloria", pases: 3 },
             "familia-nallely": { nombre: "Familia Nallely", pases: 5 },
             "tio-genaro": { nombre: "Tio Genaro", pases: 2 },
             "familia-romero-melesio": { nombre: "Familia Romero Melesio", pases: 5 },
-            "familia-sarahi": { nombre: "Familia Sarahi", pases: 2 },
+            "gonzalez-iriarte": { nombre: "Gonzalez Iriarte", pases: 2 },
             "familia-gil-rubio": { nombre: "Familia Gil Rubio", pases: 4 },
-            "familia-monica": { nombre: "Familia Mónica", pases: 3 },
-            "familia-tia-deissy": { nombre: "Familia Tia Deissy", pases: 3 },
-            "familia-judith": { nombre: "Familia Judith", pases: 2 },
+            "familia-millan-gil": { nombre: "Familia Millán Gil", pases: 3 },
+            "familia-ayala-rodriguez": { nombre: "Familia Ayala Rodríguez", pases: 3 },
+            "familia-soto-barajas": { nombre: "Familia Soto Barajas", pases: 2 },
             "tio-oscar": { nombre: "Tio Oscar", pases: 1 },
-            "familia-anahi": { nombre: "Familia Anahí", pases: 2 },
-            "familia-gabriel": { nombre: "Familia Gabriel", pases: 2 },
+            "familia-ramirez-madrid": { nombre: "Familia Ramírez Madrid", pases: 2 },
+            "familia-inzunza-elenes": { nombre: "Familia Inzunza Elenes", pases: 2 },
             "familia-soto-guerrero": { nombre: "Familia Soto Guerrero", pases: 3 },
             "familia-arely": { nombre: "Familia Arely", pases: 2 },
             "familia-hno-manuel": { nombre: "Familia Hno. Manuel", pases: 2 },
             "familia-tia-marcela": { nombre: "Familia Tia Marcela", pases: 4 },
-            "familia-leticia": { nombre: "Familia Leticia", pases: 2 },
+            "familia-montalvo-martinez": { nombre: "Familia Montalvo Martínez", pases: 2 },
             "familia-lopez-ureta": { nombre: "Familia Lopez Ureta", pases: 5 },
-            "familia-poli": { nombre: "Familia Poli", pases: 2 },
+            "familia-quintero-rodriguez": { nombre: "Familia Quintero Rodríguez", pases: 2 },
             "tia-dora": { nombre: "Tia Dora", pases: 1 },
             "familia-castro-romero": { nombre: "Familia Castro Romero", pases: 4 },
             "familia-geysi": { nombre: "Familia Geysi", pases: 3 },
-            "familia-cruz": { nombre: "Familia Cruz", pases: 3 },
+            "familia-romero-madrid": { nombre: "Familia Romero Madrid", pases: 3 },
             "hna-coty": { nombre: "Hna Coty", pases: 1 },
             "pastores": { nombre: "Pastores", pases: 2 },
             "cristian": { nombre: "Cristian", pases: 1 },
@@ -3170,13 +3170,32 @@
             "tio-mayo": { nombre: "Tio Mayo", pases: 4 },
             "fernando": { nombre: "Fernando", pases: 1 },
             "primo-bocho": { nombre: "Primo Bocho", pases: 2 },
-            "familia-yesenia": { nombre: "Familia Yesenia", pases: 5 },
-            "familia-brayan": { nombre: "Familia Brayan", pases: 7 }
+            "familia-zamora-romero": { nombre: "Familia Zamora Romero", pases: 5 },
+            "familia-bazquez-maciel": { nombre: "Familia Bazquez Maciel", pases: 7 }
+        };
+
+        const ALIAS_INVITADOS = {
+            "familia-elena": "familia-soto-herrera",
+            "familia-sergio": "familia-iriarte-rodriguez",
+            "familia-fernando": "familia-elenes-soto",
+            "familia-jumber": "arreola-collins",
+            "familia-sarahi": "gonzalez-iriarte",
+            "familia-monica": "familia-millan-gil",
+            "familia-tia-deissy": "familia-ayala-rodriguez",
+            "familia-judith": "familia-soto-barajas",
+            "familia-anahi": "familia-ramirez-madrid",
+            "familia-gabriel": "familia-inzunza-elenes",
+            "familia-leticia": "familia-montalvo-martinez",
+            "familia-poli": "familia-quintero-rodriguez",
+            "familia-cruz": "familia-romero-madrid",
+            "familia-yesenia": "familia-zamora-romero",
+            "familia-brayan": "familia-bazquez-maciel"
         };
 
         (function aplicarPersonalizacionInvitado() {
             const params = new URLSearchParams(window.location.search);
-            const clave = (params.get('inv') || params.get('familia') || '').trim().toLowerCase();
+            const claveRaw = (params.get('inv') || params.get('familia') || '').trim().toLowerCase();
+            const clave = ALIAS_INVITADOS[claveRaw] || claveRaw;
             const registro = INVITADOS[clave];
 
             const nombreParam = (params.get('nombre') || '').trim();
